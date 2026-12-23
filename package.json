@@ -1,0 +1,67 @@
+{
+  "name": "status-page",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "dev": "yarn db:migrate:local && next dev",
+    "build": "opennextjs-cloudflare build",
+    "deploy": "yarn db:migrate && opennextjs-cloudflare deploy",
+    "preview": "yarn build && yarn db:migrate:local && opennextjs-cloudflare preview --test-scheduled",
+    "db:migrate": "wrangler d1 migrations apply DB --remote",
+    "db:migrate:local": "wrangler d1 migrations apply DB --local",
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit"
+  },
+  "dependencies": {
+    "@opennextjs/cloudflare": "^1.21.2",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261216.1",
+    "@tailwindcss/turbopack": "4.3.5",
+    "@types/node": "^26",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "babel-plugin-react-compiler": "1.0.0",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.3",
+    "tailwindcss": "4.3.5",
+    "typescript": "^6",
+    "wrangler": "^4.176.0"
+  },
+  "packageManager": "yarn@1.22.22",
+  "resolutions": {
+    "terser": "^5.51.3"
+  },
+  "cloudflare": {
+    "bindings": {
+      "DB": {
+        "description": "Keeps your sites, their history and incidents."
+      },
+      "SITE_NAME": {
+        "description": "Your name, as shown on the page."
+      },
+      "APP_URL": {
+        "description": "Optional. Where the **Open app** button goes, such as `https://app.example.com`."
+      },
+      "TIME_ZONE": {
+        "description": "When each day starts in the uptime history, such as `Europe/London`."
+      },
+      "ACCESS_TEAM_DOMAIN": {
+        "description": "Leave empty for now. Signs you in to `/admin`: see the README."
+      },
+      "ACCESS_AUD": {
+        "description": "Leave empty for now. Signs you in to `/admin`: see the README."
+      },
+      "STATUS_URL": {
+        "description": "Optional. This page's address, for alert emails."
+      },
+      "ALERT_FROM": {
+        "description": "Leave empty for now. Sends alert emails: see the README."
+      }
+    }
+  }
+}

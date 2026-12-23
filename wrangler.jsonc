@@ -1,0 +1,38 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "status-page",
+  // Serves the page and runs the checks.
+  "main": "worker.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+
+  // Checks every site once a minute.
+  "triggers": { "crons": ["* * * * *"] },
+
+  // The Deploy to Cloudflare button creates this and fills in the id.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "status-page",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  // Settings, described in README.md. None of them is secret. Change them here, then push: a deploy replaces any set in
+  // the dashboard.
+  "vars": {
+    "SITE_NAME": "Acme",
+    "APP_URL": "",
+    "TIME_ZONE": "UTC",
+    "ACCESS_TEAM_DOMAIN": "",
+    "ACCESS_AUD": "",
+    "STATUS_URL": "",
+    "ALERT_FROM": ""
+  }
+
+  // For alert emails, add this with your own address. See "Alert emails" in README.md.
+  // "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["status@alerts.example.com"] }]
+}
